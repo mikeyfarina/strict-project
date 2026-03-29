@@ -52,6 +52,16 @@ biome ci . && tsc --noEmit && knip
 | `.claude/settings.json` | Claude Code hooks and permissions |
 | `.github/workflows/ci.yml` | GitHub Actions CI pipeline |
 
+## Slash Commands
+
+| Command | Purpose |
+|---------|---------|
+| `/review` | Smart pre-commit review — detective analysis then targeted agent checks |
+
+## Evolving the Review Command
+
+As the codebase grows and new technologies/frameworks are added, the `/review` command should grow with it. When introducing a new domain (e.g., React, a database ORM, a CMS, analytics, SEO), add a corresponding detective signal section and agent prompt template to `.claude/commands/review.md`. The review command should always reflect the full surface area of the project.
+
 ## Customization
 
 When using this as a starting point:
