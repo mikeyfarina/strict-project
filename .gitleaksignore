@@ -1,0 +1,2 @@
+# Add gitleaks false positive fingerprints here
+# Format: fingerprint:commit-hash

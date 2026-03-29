@@ -1,0 +1,27 @@
+pre-commit:
+  parallel: true
+  commands:
+    biome:
+      run: ./node_modules/.bin/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
+      stage_fixed: true
+    typecheck:
+      glob: '*.{ts,tsx,mts,cts}'
+      run: ./node_modules/.bin/tsc --noEmit
+    secrets:
+      run: gitleaks protect --staged --no-banner
+    large-files:
+      run: >-
+        bash -c 'for f in {staged_files}; do
+        if [ -f "$f" ] && [ $(wc -c < "$f") -gt 1048576 ]; then
+        echo "ERROR: $f exceeds 1MB ($(( $(wc -c < "$f") / 1024 ))KB)"; exit 1;
+        fi; done'
+
+pre-push:
+  parallel: true
+  commands:
+    biome:
+      run: ./node_modules/.bin/biome check --no-errors-on-unmatched --files-ignore-unknown=true --colors=off --diagnostic-level=error {push_files}
+    typecheck:
+      run: ./node_modules/.bin/tsc --noEmit
+    secrets:
+      run: gitleaks protect --staged --no-banner
