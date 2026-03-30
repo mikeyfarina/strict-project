@@ -17,7 +17,7 @@ Reference TypeScript scaffolding with the strictest possible configuration. Use 
 
 ```bash
 # Clone
-git clone https://github.com/mikefarina/strict-project.git my-project
+git clone https://github.com/mikeyfarina/strict-project.git my-project
 cd my-project
 
 # Install with your preferred package manager
